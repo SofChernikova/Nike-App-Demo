@@ -60,7 +60,7 @@ class ViewController: UIViewController {
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.lineHeightMultiple = 1.1
         
-        let letterSpacing = (mainLabel.font.pointSize * -0.02) // letter-spacing: -3.5%
+        let letterSpacing = (mainLabel.font.pointSize * -0.02)
         
         let attributes: [NSAttributedString.Key: Any] = [
             .font: mainLabel.font!,

@@ -73,7 +73,7 @@ class TextTabMenu: UIView {
             button.setTitleColor(.systemGray, for: .normal)
             button.setTitleColor(.black, for: .selected) // Черный при выборе
             button.titleLabel?.font = .systemFont(ofSize: 20)
-            button.titleLabel?.sizeToFit() // чтобы можно было измерить текст
+            button.titleLabel?.sizeToFit()
             button.tag = index
             button.addTarget(self, action: #selector(tabTapped(_:)), for: .touchUpInside)
             button.translatesAutoresizingMaskIntoConstraints = false

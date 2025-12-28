@@ -298,8 +298,6 @@ class RegistrationViewController: UIViewController {
         dateField.text = formatter.string(from: datePicker.date)
     }
     
-    // === Статические методы ===
-    
     static func createTextField() -> PaddedTextField {
         let textField = PaddedTextField()
         textField.autocorrectionType = .no

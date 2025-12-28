@@ -143,7 +143,7 @@ class GetStartedViewController: UIViewController {
         
         // Добавляем поверх всех других подвьюшек
         view.addSubview(gradientView)
-        view.bringSubviewToFront(gradientView) // <-- ключевая строка
+        view.bringSubviewToFront(gradientView)
     }
 
     func createImage(
@@ -154,13 +154,11 @@ class GetStartedViewController: UIViewController {
             
         let imageView = UIImageView(frame: frame)
         
-        // Устанавливаем изображение (замените "your_image_name" на имя вашего изображения из Assets)
         imageView.image = UIImage(named: name)
         
-        // Убедимся, что изображение отображается
-        imageView.contentMode = contentMode // или .scaleAspectFill / .scaleToFill
-        imageView.alpha = 1.0 // 100% непрозрачность
-        imageView.transform = .identity // угол 0 градусов (по умолчанию)
+        imageView.contentMode = contentMode
+        imageView.alpha = 1.0
+        imageView.transform = .identity
         imageView.layer.cornerRadius = 8.0
         imageView.clipsToBounds = true
 
@@ -180,9 +178,9 @@ class GetStartedViewController: UIViewController {
         mainLabel.textColor = .white
         
         let paragraphStyle = NSMutableParagraphStyle()
-        paragraphStyle.lineHeightMultiple = 1.1 // line-height: 118%
+        paragraphStyle.lineHeightMultiple = 1.1
         
-        let letterSpacing = (mainLabel.font.pointSize * -0.02) // letter-spacing: -3.5%
+        let letterSpacing = (mainLabel.font.pointSize * -0.02)
         
         let attributes: [NSAttributedString.Key: Any] = [
             .font: mainLabel.font!,
@@ -193,7 +191,6 @@ class GetStartedViewController: UIViewController {
         
         mainLabel.attributedText = NSAttributedString(string: mainLabel.text!, attributes: attributes)
         
-        // 2. Настройка размеров и позиции
         let labelWidth: CGFloat = 342
         let labelHeight: CGFloat = 195
         let labelX: CGFloat = 24
@@ -201,7 +198,6 @@ class GetStartedViewController: UIViewController {
         
         mainLabel.frame = CGRect(x: labelX, y: labelY, width: labelWidth, height: labelHeight)
         
-        // 3. Добавление на экран
         view.addSubview(mainLabel)
     }
     
@@ -220,37 +216,25 @@ class GetStartedViewController: UIViewController {
                     buttonFont = UIFont.systemFont(ofSize: 16)
                 }
             
-            // Устанавливаем цвет текста по условию
             let titleColor: UIColor = color == .black ? .white : .black
             
-            // 2. Настройка межстрочного интервала
             let paragraphStyle = NSMutableParagraphStyle()
             paragraphStyle.alignment = .center
             
-            // 4. Создание атрибутов
             let attributes: [NSAttributedString.Key: Any] = [
                 .font: buttonFont,
                 .foregroundColor: titleColor,
                 .paragraphStyle: paragraphStyle
             ]
             
-            // 5. Создание атрибутной строки
             let attributedTitle = NSAttributedString(string: text, attributes: attributes)
-            
-            // 6. Установка текста на кнопку
             button.setAttributedTitle(attributedTitle, for: .normal)
-            
-            // Цвет фона кнопки
             button.backgroundColor = color
-            
-            // Радиус скругления
             button.layer.cornerRadius = 25.0
             
             // Граница (border)
             button.layer.borderWidth = 1.0
-            button.layer.borderColor = UIColor.white.cgColor // можно изменить на нужный цвет
-            
-            // Непрозрачность
+            button.layer.borderColor = UIColor.white.cgColor
             button.alpha = 1.0
             
             // Добавляем на экран
@@ -260,7 +244,7 @@ class GetStartedViewController: UIViewController {
     
     @objc private func didTapButton() {
         let secondVC = ShopViewController()
-        secondVC.modalPresentationStyle = .fullScreen // или .automatic
+        secondVC.modalPresentationStyle = .fullScreen
         present(secondVC, animated: true)
     }
 }
